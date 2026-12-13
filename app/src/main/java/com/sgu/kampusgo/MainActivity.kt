@@ -23,23 +23,28 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.setValue
+
 class MainActivity : ComponentActivity() {
+    private var openNotes by mutableIntStateOf(0)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        // Capture the Activity BEFORE setContent. The button needs it to build an Intent.
+        if (intent.getStringExtra("open") == "notes") openNotes += 1
         setContent {
             KampusGoTheme {
-// Holds the typed text while this screen is open. A redraw keeps it. Rotation still runs onCreate again.
-                var name by remember { mutableStateOf("") }
-                var npm by remember {mutableStateOf("")}
-                var showEmpty by remember { mutableStateOf(false) }
-                val events = if (showEmpty) emptyList() else sampleEvents
-                KampusApp()
-                    }
-                }
+                KampusApp(openNotes = openNotes)
             }
         }
+    }
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        if (intent.getStringExtra("open") == "notes") openNotes += 1
+    }
+}
 
 @Composable
 fun Greeting(name: String, modifier: Modifier = Modifier) {
