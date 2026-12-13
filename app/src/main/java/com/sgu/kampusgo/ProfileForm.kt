@@ -85,6 +85,8 @@ fun ProfileForm(modifier: Modifier = Modifier) {
         ) {
             Text("Save")
         }
+
+        CampusCheckIn(modifier = Modifier.padding(horizontal = 24.dp))
     }
 }
 
